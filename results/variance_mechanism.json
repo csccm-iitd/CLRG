@@ -1,0 +1,20 @@
+{
+"clrg/k16.fa": 0.927418,
+"clrg/k16.pred": 0.928878,
+"clrg/k16.wa": 0.927418,
+"clrg/k2.fa": 0.93831,
+"clrg/k2.pred": 0.939076,
+"clrg/k2.wa": 0.93831,
+"clrg/k4.fa": 0.931734,
+"clrg/k4.pred": 0.933155,
+"clrg/k4.wa": 0.931734,
+"clrg/k8.fa": 0.928884,
+"clrg/k8.pred": 0.93033,
+"clrg/k8.wa": 0.928884,
+"contrast/CLRG (ours).fa": 0.93205,
+"contrast/CLRG (ours).wa": 0.93205,
+"contrast/standard MLP.fa": 0.513014,
+"contrast/standard MLP.wa": 0.004611,
+"contrast/trained-hidden Bures.fa": 0.993491,
+"contrast/trained-hidden Bures.wa": 1.014775
+}

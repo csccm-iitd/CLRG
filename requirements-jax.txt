@@ -1,0 +1,12 @@
+# Drift-B track (experiments/backbone/*: training and sampling). Decoding and FID use requirements.txt.
+# Also needs a checkout of github.com/lambertae/drifting (MIT) at third_party/drifting (the scripts add it
+# to sys.path), with one patch:
+# drift_loss.py `jnp.clip(a_min=, a_max=)` -> `jnp.clip(min=, max=)` (JAX 0.10 removed the old names).
+jax[cuda12]==0.10.2
+flax==0.12.8
+optax==0.2.8
+einops==0.8.2
+numpy==2.4.6
+msgpack==1.2.4
+huggingface-hub==2.3.0
+Pillow==13.0.0

@@ -1,0 +1,17 @@
+{
+"AB.floor": -0.006168,
+"AB.gap": 0.712455,
+"AB.kept_sd": 0.098,
+"AB.law": 0.49884,
+"AB.rho": -0.002319,
+"AD.floor": -0.130659,
+"AD.gap": 0.857511,
+"AD.kept_sd": 0.502004,
+"AD.law": 0.528314,
+"AD.rho": 0.056628,
+"ADCE.floor": -0.002142,
+"ADCE.gap": 0.537214,
+"ADCE.kept_sd": 0.139162,
+"ADCE.law": 0.286302,
+"ADCE.rho": 0.048403
+}

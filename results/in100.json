@@ -1,0 +1,11 @@
+{
+"memorization.copy_rate": 0.078125,
+"one-round MERGE (25 cli).emd": 972.838352,
+"one-round MERGE (25 cli).var": 1.025535,
+"pooled (centralized).emd": 972.124336,
+"pooled (centralized).var": 1.02488,
+"reference (untrained).emd": 956.391583,
+"reference (untrained).var": 1.022768,
+"single client 0 (global).emd": 957.000017,
+"single client 0 (global).var": 1.0229
+}

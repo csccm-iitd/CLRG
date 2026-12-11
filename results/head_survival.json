@@ -1,0 +1,22 @@
+{
+"merge_bures128_sharedinit.kept": 0.487831,
+"merge_bures128_sharedinit.kept_uncentred": 0.492686,
+"merge_bures128_sharedinit.law": 0.8142,
+"merge_bures128_sharedinit.rho_head": 0.752267,
+"merge_bures64th.kept": 0.002058,
+"merge_bures64th.kept_uncentred": 0.11223,
+"merge_bures64th.law": 0.790884,
+"merge_bures64th.rho_head": 0.721178,
+"merge_clrg128_w2048.kept": 0.496778,
+"merge_clrg128_w2048.kept_uncentred": 0.454438,
+"merge_clrg128_w2048.law": 0.496779,
+"merge_clrg128_w2048.rho_head": 0.329039,
+"merge_clrg64pc_w2048.kept": 0.488227,
+"merge_clrg64pc_w2048.kept_uncentred": 0.446143,
+"merge_clrg64pc_w2048.law": 0.488233,
+"merge_clrg64pc_w2048.rho_head": 0.317644,
+"merge_mmd_bures128.kept": 0.002862,
+"merge_mmd_bures128.kept_uncentred": 0.120944,
+"merge_mmd_bures128.law": 0.789314,
+"merge_mmd_bures128.rho_head": 0.719085
+}

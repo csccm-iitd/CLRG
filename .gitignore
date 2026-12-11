@@ -1,0 +1,21 @@
+.venv/
+__pycache__/
+*.pyc
+outputs
+outputs/
+logs/
+/data
+*.log
+.DS_Store
+.venv-jax/
+third_party/
+video/media/
+schematics/
+
+# camera-ready writing assets for Overleaf (local only)
+/paper/
+# previous explainer video, kept locally for reference
+project_page/assets/explainer.mp4
+project_page/assets/explainer_poster.webp
+# camera-ready outputs for Overleaf (local only)
+/camera_ready_outputs/

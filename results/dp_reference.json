@@ -1,0 +1,17 @@
+{
+"1 (strong).end": 31.450711,
+"1 (strong).merge": 29.200759,
+"1 (strong).ref": 66.808382,
+"1 (strong).ret": 106.364675,
+"1 (strong).var": 0.90945,
+"8.end": 31.416019,
+"8.merge": 29.86253,
+"8.ref": 33.658916,
+"8.ret": 169.341431,
+"8.var": 0.923899,
+"inf (non-private).end": 31.556075,
+"inf (non-private).merge": 30.29458,
+"inf (non-private).ref": 32.593191,
+"inf (non-private).ret": 222.763903,
+"inf (non-private).var": 0.928801
+}

@@ -1,0 +1,17 @@
+{
+"client 0 (mode 0 only).recall": 0.020333,
+"client 0 (mode 0 only).var": 0.882978,
+"client 0 (mode 0 only).worst": 0.0045,
+"client 1 (mode 1 only).recall": 0.014,
+"client 1 (mode 1 only).var": 0.898648,
+"client 1 (mode 1 only).worst": 0.0005,
+"client 2 (mode 2 only).recall": 0.031851,
+"client 2 (mode 2 only).var": 0.859116,
+"client 2 (mode 2 only).worst": 0.006553,
+"count-weighted MERGE (1 round).recall": 0.020333,
+"count-weighted MERGE (1 round).var": 0.873024,
+"count-weighted MERGE (1 round).worst": 0.003,
+"pooled (all modes, centralized).recall": 0.028176,
+"pooled (all modes, centralized).var": 0.942685,
+"pooled (all modes, centralized).worst": 0.013027
+}

@@ -1,0 +1,12 @@
+{
+"CLRG (ours).merge": 30.29458,
+"CLRG (ours).var": 0.928801,
+"frozen trunk, indep head.merge": 27.676285,
+"frozen trunk, indep head.var": 0.627744,
+"independent init.merge": 50.460837,
+"independent init.var": 0.004765,
+"shared FULL init.merge": 29.571587,
+"shared FULL init.var": 0.931999,
+"shared hidden init, indep head.merge": 44.038708,
+"shared hidden init, indep head.var": 0.10707
+}

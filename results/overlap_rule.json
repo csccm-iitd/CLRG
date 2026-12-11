@@ -1,0 +1,6 @@
+{
+"floor.max_regret": 0.201836,
+"floor.mean_regret": 0.07781,
+"gap.max_regret": 0.141679,
+"gap.mean_regret": 0.078088
+}

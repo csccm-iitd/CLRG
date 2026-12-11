@@ -1,0 +1,13 @@
+# CLRG coupling study (E2): an independent post-training of the released B-160 prime.
+# Same as b160_fast.yaml except its random streams (generator noise, class/reference
+# sampling) and a single evaluation at the end instead of every 1,250 updates.
+_base_: _base.yaml
+train:
+  seed: 2
+matching:
+  microbatch: 32
+  mae_bf16_channels_last: true
+  compile_encoders: true
+  seed: 7920
+evaluation:
+  every: 25000

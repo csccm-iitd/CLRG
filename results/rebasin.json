@@ -1,0 +1,11 @@
+{
+"seed_mlp64/activation.emd": 47.495987,
+"seed_mlp64/activation.ret": -1351.505356,
+"seed_mlp64/activation.var": 0.046441,
+"seed_mlp64/naive.emd": 50.490254,
+"seed_mlp64/naive.ret": -1621.461417,
+"seed_mlp64/naive.var": 0.004649,
+"seed_mlp64/weight.emd": 47.827907,
+"seed_mlp64/weight.ret": -1380.483225,
+"seed_mlp64/weight.var": 0.045981
+}

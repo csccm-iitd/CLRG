@@ -1,0 +1,22 @@
+{
+"group/AB.fid": 409.565688,
+"group/AB.fun": 0.49884,
+"group/AB.law": 0.49884,
+"group/AB.rho": -0.002319,
+"group/AB.weight": 0.009604,
+"group/AD.fid": 322.938698,
+"group/AD.fun": 0.528313,
+"group/AD.law": 0.528314,
+"group/AD.rho": 0.056628,
+"group/AD.weight": 0.252008,
+"group/ADCE.fid": 365.721979,
+"group/ADCE.fun": 0.286425,
+"group/ADCE.law": 0.286302,
+"group/ADCE.rho": 0.048403,
+"group/ADCE.weight": 0.019366,
+"member/A.fid": 26.38856,
+"member/B.fid": 27.025671,
+"member/C.fid": 28.319471,
+"member/D.fid": 26.846243,
+"member/E.fid": 31.950996
+}

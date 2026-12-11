@@ -1,0 +1,13 @@
+{
+"seed_mlp64/activation.P": 1.0,
+"seed_mlp64/activation.P_sd": 0.0,
+"seed_mlp64/activation.R": 0.0,
+"seed_mlp64/activation.R_sd": 0.0,
+"seed_mlp64/activation.emd": 47.342922,
+"seed_mlp64/activation.emd_sd": 0.432573,
+"seed_mlp64/activation.groups": 8.0,
+"seed_mlp64/activation.ret": -1297.200092,
+"seed_mlp64/activation.ret_sd": 148.66973,
+"seed_mlp64/activation.var": 0.047689,
+"seed_mlp64/activation.var_sd": 0.004494
+}

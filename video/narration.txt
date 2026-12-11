@@ -1,0 +1,30 @@
+# From Collapse to Composition: narration (about 2 minutes)
+
+## 1. The puzzle (0:00)
+Train two image generators on the same data, separately. Both are good. Now average their weights, the way model
+soups average classifiers. You might expect an even better generator. Instead you get this: one blurry mean image,
+over and over.
+
+## 2. What a generator really learns (0:20)
+A generator turns random noise into an image. Its training loss only checks the *collection* of images it produces.
+It never says *which* noise vector should become *which* image. So two equally good generators can wire the same noise
+to completely different pictures. We call this wiring the coupling.
+
+## 3. Why averaging collapses (0:45)
+Averaging two models that disagree on the coupling averages unrelated images. The variety cancels out. We measure the
+agreement with one number, rho bar: the correlation of two models' outputs on the same noise. The variety an average
+of k models keeps is one plus k minus one times rho bar, over k. Independent generators have rho bar near zero, so k of
+them keep one k-th of the variety. Averaging their weights is even worse.
+
+## 4. Fixing the coupling by construction (1:15)
+CLRG pins every party to shared coordinates. A Gaussian optimal-transport map, built from public statistics, does most
+of the work. Frozen random features, generated from a public seed, add detail. Only a linear head is trained.
+Because the model is linear in what is trained, averaging the weights is exactly averaging the functions.
+
+## 5. What it buys (1:45)
+Clients who never share data train once; the server averages. Four clients who each see one kind of cat combine into
+a model that covers them all. And the same law explains why fine-tunes of a shared pretrained model merge well:
+the shared parent supplies the coupling.
+
+## 6. Close (2:15)
+Collapse is not about quality. It is about coupling. Fix the coupling, and models compose.

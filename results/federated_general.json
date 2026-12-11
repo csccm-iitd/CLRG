@@ -1,0 +1,18 @@
+{
+"k=10 Dirichlet(0.3) label skew.merge": 33.715687,
+"k=10 Dirichlet(0.3) label skew.pooled": 31.649171,
+"k=10 Dirichlet(0.3) label skew.ret": -55.334019,
+"k=10 Dirichlet(0.3) label skew.var": 0.989383,
+"k=10 disjoint singletons.merge": 31.542925,
+"k=10 disjoint singletons.pooled": 31.649171,
+"k=10 disjoint singletons.ret": 111.254691,
+"k=10 disjoint singletons.var": 0.95053,
+"k=20, 2 clients/class (overlap).merge": 30.647276,
+"k=20, 2 clients/class (overlap).pooled": 31.649171,
+"k=20, 2 clients/class (overlap).ret": 198.728422,
+"k=20, 2 clients/class (overlap).var": 0.938205,
+"k=5 disjoint pairs (main).merge": 31.613736,
+"k=5 disjoint pairs (main).pooled": 31.426202,
+"k=5 disjoint pairs (main).ret": 83.930121,
+"k=5 disjoint pairs (main).var": 0.952993
+}

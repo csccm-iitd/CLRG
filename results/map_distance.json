@@ -1,0 +1,10 @@
+{
+"CLRG d=128.D": 0.277616,
+"CLRG d=128.D_sd": 0.002836,
+"CLRG d=64.D": 0.308927,
+"CLRG d=64.D_sd": 0.004239,
+"standard MLP d=128.D": 1.190515,
+"standard MLP d=128.D_sd": 0.015842,
+"standard MLP d=64.D": 1.191134,
+"standard MLP d=64.D_sd": 0.019088
+}

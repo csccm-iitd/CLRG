@@ -1,0 +1,22 @@
+{
+"clrg.fid": 19.003074,
+"clrg.fid_sd": 0.157712,
+"clrg.n": 5000.0,
+"clrg.runs": 5.0,
+"distilled.fid": 21.320828,
+"distilled.fid_sd": 0.138962,
+"distilled.n": 5000.0,
+"distilled.runs": 5.0,
+"ensemble.fid": 17.851524,
+"ensemble.fid_sd": 0.185682,
+"ensemble.n": 5000.0,
+"ensemble.runs": 5.0,
+"reference.fid": 19.202754,
+"reference.fid_sd": 1.4e-05,
+"reference.n": 5000.0,
+"reference.runs": 5.0,
+"shared_init.fid": 32.176616,
+"shared_init.fid_sd": 0.43691,
+"shared_init.n": 5000.0,
+"shared_init.runs": 5.0
+}

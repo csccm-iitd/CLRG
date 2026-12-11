@@ -1,0 +1,10 @@
+{
+"anatomy/avg.spread": 1.95147,
+"anatomy/mix.spread": 4.07998,
+"anatomy/pool.spread": 3.900141,
+"rho0.00.kdist_within_level": 1.387031,
+"rho0.25.kdist_within_level": 1.184086,
+"rho0.50.kdist_within_level": 1.136543,
+"rho0.75.kdist_within_level": 1.078487,
+"rho1.00.kdist_within_level": 1.008925
+}

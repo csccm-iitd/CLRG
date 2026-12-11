@@ -1,0 +1,14 @@
+{
+"ffhq_clrg.kept": 0.948532,
+"ffhq_clrg.law": 0.948534,
+"ffhq_clrg.rho": 0.931378,
+"ffhq_clrg.rho_max": 0.931936,
+"ffhq_clrg.rho_min": 0.930817,
+"ffhq_clrg.sd_member": 0.43942,
+"ffhq_std.kept": 0.000296,
+"ffhq_std.law": 0.253103,
+"ffhq_std.rho": 0.004137,
+"ffhq_std.rho_max": 0.012164,
+"ffhq_std.rho_min": -0.004185,
+"ffhq_std.sd_member": 0.449203
+}

@@ -1,0 +1,10 @@
+{
+"FedAvg (3 rounds).ret": 114.253439,
+"FedAvg (3 rounds).ret_sd": 28.59737,
+"best single client.ret": 28.289348,
+"best single client.ret_sd": 5.270369,
+"count-weighted MERGE (ours).ret": 100.885791,
+"count-weighted MERGE (ours).ret_sd": 23.88953,
+"uniform average.ret": 59.021189,
+"uniform average.ret_sd": 9.742654
+}

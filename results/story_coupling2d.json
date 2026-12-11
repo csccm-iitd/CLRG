@@ -1,0 +1,16 @@
+{
+"clrg.avg_kept_var": 0.989776,
+"clrg.avg_off_ring": 0.051491,
+"clrg.g1_kept_var": 0.985872,
+"clrg.g1_off_ring": 0.05095,
+"clrg.g2_kept_var": 0.99452,
+"clrg.g2_off_ring": 0.053547,
+"clrg.pair_dist": 0.039613,
+"standard.avg_kept_var": 0.038426,
+"standard.avg_off_ring": 0.725805,
+"standard.g1_kept_var": 0.992278,
+"standard.g1_off_ring": 0.075826,
+"standard.g2_kept_var": 0.98742,
+"standard.g2_off_ring": 0.062274,
+"standard.pair_dist": 0.850785
+}

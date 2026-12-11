@@ -1,0 +1,14 @@
+# PyTorch track: every table and figure of the paper, plus decoding and FID for the Drifting-B track.
+# Tested with the versions below, CUDA 12.8, A100 80 GB. CPU works for everything except the FID/KID scripts
+# (Inception forward), which are ~30x slower without a GPU.
+torch==2.11.0
+numpy==2.4.6
+scipy==1.17.1
+matplotlib==3.11.2
+Pillow==13.0.0
+POT==0.9.7.post1          # exact 1-Wasserstein / EMD (ot.emd2)
+clean-fid==0.1.35         # clean-FID / KID (Parmar et al., 2022)
+diffusers==0.42.0         # SD-VAE decoder (Drift-B latents -> images)
+pyarrow==26.0.0           # parquet datasets
+pypdf==6.21.2             # plots/v2_extract_old_pdf_data.py
+pytest==9.1.1

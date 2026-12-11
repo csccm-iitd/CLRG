@@ -1,0 +1,13 @@
+real (nearest-centroid) shares [0.222, 0.366, 0.168, 0.244]
+nl_niid4_c0.npz  shares [0.723, 0.154, 0.111, 0.012]  TV 0.501  min/real 0.05
+nl_niid4_c1.npz  shares [0.136, 0.657, 0.097, 0.11]  TV 0.291  min/real 0.45
+nl_niid4_c2.npz  shares [0.081, 0.066, 0.742, 0.111]  TV 0.574  min/real 0.18
+nl_niid4_c3.npz  shares [0.008, 0.172, 0.076, 0.744]  TV 0.500  min/real 0.04
+nl_niid4_avg.npz shares [0.179, 0.485, 0.18, 0.156]  TV 0.131  min/real 0.64
+nl_pooled.npz    shares [0.185, 0.439, 0.177, 0.199]  TV 0.082  min/real 0.81
+nl_fed4_avg.npz  shares [0.206, 0.433, 0.176, 0.185]  TV 0.075  min/real 0.76
+cat_pre1000.npz  shares [0.212, 0.45, 0.217, 0.121]  TV 0.133  min/real 0.50
+
+real	4m24.185s
+user	2m24.129s
+sys	0m13.364s
