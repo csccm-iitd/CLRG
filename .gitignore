@@ -15,7 +15,7 @@ schematics/
 # camera-ready writing assets for Overleaf (local only)
 /paper/
 # previous explainer video, kept locally for reference
-project_page/assets/explainer.mp4
-project_page/assets/explainer_poster.webp
+docs/assets/explainer.mp4
+docs/assets/explainer_poster.webp
 # camera-ready outputs for Overleaf (local only)
 /camera_ready_outputs/

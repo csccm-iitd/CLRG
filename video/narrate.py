@@ -1,5 +1,5 @@
 """Voice-over for the explainer: one WAV per section of narration.txt (Kokoro-82M, local), then each rendered scene is slowed (at most
-1.8x) and held on its last frame until its narration ends, and the scenes are joined with the audio into project_page/assets/explainer.mp4.
+1.8x) and held on its last frame until its narration ends, and the scenes are joined with the audio into docs/assets/explainer.mp4.
 Usage: python video/narrate.py [--voice am_michael] [--media video/media/videos/explainer/1080p60]"""
 import argparse, re, subprocess, tempfile
 from pathlib import Path
@@ -58,7 +58,7 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--voice", default="am_michael")
     p.add_argument("--media", type=Path, default=HERE / "media/videos/explainer/1080p60")
-    p.add_argument("--out", type=Path, default=HERE.parent / "project_page/assets/explainer.mp4")
+    p.add_argument("--out", type=Path, default=HERE.parent / "docs/assets/explainer.mp4")
     a = p.parse_args()
     with tempfile.TemporaryDirectory() as d:
         speak(sections(), a.voice, Path(d))

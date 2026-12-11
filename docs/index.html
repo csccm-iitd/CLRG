@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From Collapse to Composition</title>
+<meta name="description" content="Why weight-averaged generators collapse, and Canonical Linear-Residual Generators (CLRG) that make independently trained generators compose. AAAI 2027.">
+<meta property="og:title" content="From Collapse to Composition: Canonical Generators for Weight-Space Merging">
+<meta property="og:description" content="Averaging independently trained generators collapses them. CLRG makes weight averaging exact. AAAI 2027.">
+<meta property="og:image" content="assets/fig1_hero.webp">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+  // apply the saved theme before first paint
+  try { const t = localStorage.getItem("clrg-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+        onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<style>
+  :root {
+    --bg:#ffffff; --bg-soft:#f5f6f8; --ink:#14161a; --ink-2:#4a4f59; --ink-3:#7a808b; --line:#e5e7eb;
+    --card:#ffffff; --card-line:#e8eaee; --accent:#0a6fb0; --accent-soft:#e8f2fa; --warn:#c2540a;
+    --btn:#14161a; --btn-ink:#ffffff; --shadow:0 1px 2px rgba(16,24,40,.04), 0 8px 24px rgba(16,24,40,.06);
+    --c0:#CC79A7; --c1:#E69F00; --c2:#009E73; --c3:#0072B2;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg:#0c0e12; --bg-soft:#14171d; --ink:#eceef2; --ink-2:#b4b9c3; --ink-3:#868c98; --line:#252a33;
+      --card:#ffffff; --card-line:#2a2f38; --accent:#5ab4ec; --accent-soft:#13283a; --warn:#f0904a;
+      --btn:#eceef2; --btn-ink:#0c0e12; --shadow:0 1px 2px rgba(0,0,0,.3), 0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg:#0c0e12; --bg-soft:#14171d; --ink:#eceef2; --ink-2:#b4b9c3; --ink-3:#868c98; --line:#252a33;
+    --card:#ffffff; --card-line:#2a2f38; --accent:#5ab4ec; --accent-soft:#13283a; --warn:#f0904a;
+    --btn:#eceef2; --btn-ink:#0c0e12; --shadow:0 1px 2px rgba(0,0,0,.3), 0 10px 30px rgba(0,0,0,.35);
+  }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; scroll-padding-top:72px; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+         font-size:17px; line-height:1.65; -webkit-font-smoothing:antialiased; transition:background .2s, color .2s; }
+  a { color:var(--accent); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+
+  /* top bar */
+  .bar { position:sticky; top:0; z-index:10; backdrop-filter:saturate(180%) blur(12px); -webkit-backdrop-filter:saturate(180%) blur(12px);
+         background:color-mix(in srgb, var(--bg) 82%, transparent); border-bottom:1px solid var(--line); }
+  .bar-in { max-width:1080px; margin:0 auto; padding:10px 16px; display:flex; align-items:center; gap:18px; }
+  .brand { font-weight:700; letter-spacing:.02em; color:var(--ink); font-size:15px; }
+  .nav { display:flex; gap:18px; margin-left:auto; font-size:14px; }
+  .nav a { color:var(--ink-2); }
+  .nav a:hover { color:var(--ink); text-decoration:none; }
+  @media (max-width:820px) { .nav { display:none; } .theme { margin-left:auto; } }
+  .theme { width:36px; height:36px; border-radius:999px; border:1px solid var(--line); background:transparent; color:var(--ink);
+           display:grid; place-items:center; cursor:pointer; }
+  .theme:hover { background:var(--bg-soft); }
+  .theme svg { width:18px; height:18px; }
+  .theme .sun { display:none; }
+  :root[data-theme="dark"] .theme .sun { display:block; }
+  :root[data-theme="dark"] .theme .moon { display:none; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .theme .sun { display:block; }
+    :root:not([data-theme="light"]) .theme .moon { display:none; }
+  }
+
+  main { max-width:1080px; margin:0 auto; padding:0 16px 96px; }
+  .narrow { max-width:820px; margin-left:auto; margin-right:auto; }
+
+  /* hero */
+  header.hero { text-align:center; padding:72px 0 28px; }
+  .venue { display:inline-block; font-size:13px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--accent);
+           background:var(--accent-soft); padding:5px 12px; border-radius:999px; margin-bottom:22px; }
+  h1 { font-family:"Source Serif 4", Georgia, serif; font-weight:600; font-size:clamp(34px,5.6vw,58px); line-height:1.08;
+       letter-spacing:-.015em; margin:0 auto; max-width:900px; }
+  h1 span { display:block; font-size:.52em; font-weight:500; color:var(--ink-2); margin-top:14px; letter-spacing:0; }
+  .authors { margin-top:26px; font-size:18px; font-weight:500; }
+  .authors .sep { color:var(--ink-3); margin:0 10px; }
+  .affil { color:var(--ink-2); font-size:15px; margin-top:4px; }
+  .buttons { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:28px; }
+  .btn { display:inline-flex; align-items:center; gap:8px; background:var(--btn); color:var(--btn-ink); border-radius:999px;
+         padding:9px 18px; font-size:15px; font-weight:500; border:1px solid var(--btn); }
+  .btn:hover { text-decoration:none; opacity:.88; }
+  .btn svg { width:17px; height:17px; }
+  .btn.off { background:transparent; color:var(--ink-3); border-color:var(--line); cursor:default; }
+  .btn.off:hover { opacity:1; }
+
+  /* figures */
+  .fig { background:var(--card); border:1px solid var(--card-line); border-radius:14px; padding:18px; box-shadow:var(--shadow); }
+  @media (max-width:600px) { .fig { padding:8px; border-radius:10px; } }
+  .fig img { display:block; width:100%; height:auto; border-radius:4px; }
+  figure { margin:0; }
+  figcaption { color:var(--ink-2); font-size:15px; line-height:1.6; margin-top:14px; }
+  figcaption b { color:var(--ink); font-weight:600; }
+  .teaser { margin-top:40px; }
+
+  /* sections */
+  section { margin-top:96px; }
+  .kicker { font-size:13px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); margin-bottom:8px; }
+  h2 { font-family:"Source Serif 4", Georgia, serif; font-weight:600; font-size:clamp(26px,3.4vw,34px); line-height:1.2; margin:0 0 14px; letter-spacing:-.01em; }
+  h3 { font-size:18px; margin:0 0 6px; }
+  p { margin:0 0 16px; }
+  .lead { color:var(--ink-2); font-size:18px; }
+
+  .tldr { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:48px; }
+  @media (max-width:820px) { .tldr { grid-template-columns:1fr; } }
+  .tldr > div { background:var(--bg-soft); border:1px solid var(--line); border-radius:14px; padding:20px 22px; }
+  .tldr .n { font-size:13px; font-weight:700; color:var(--accent); letter-spacing:.06em; }
+  .tldr h3 { margin-top:6px; }
+  .tldr p { color:var(--ink-2); font-size:15.5px; margin:0; }
+
+  .video { position:relative; border-radius:14px; overflow:hidden; box-shadow:var(--shadow); border:1px solid var(--line);
+           background:#000; max-width:900px; margin:28px auto 0; aspect-ratio:6/5; }
+  .video video { width:100%; height:100%; display:block; }
+
+  .eq { background:var(--bg-soft); border:1px solid var(--line); border-radius:14px; padding:18px 22px; margin:22px 0; overflow-x:auto; }
+  .eq .katex-display { margin:.4em 0; }
+  .eq p { color:var(--ink-2); font-size:15.5px; margin:6px 0 0; }
+
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:22px; align-items:start; }
+  @media (max-width:820px) { .two { grid-template-columns:1fr; } }
+
+  .chips { display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin:6px 0 18px; }
+  .chip { font:inherit; font-size:14.5px; font-weight:500; padding:7px 16px; border-radius:999px; cursor:pointer;
+          border:1px solid var(--line); background:transparent; color:var(--ink); transition:all .15s; }
+  .chip:hover { background:var(--bg-soft); }
+  .chip[aria-selected="true"] { background:var(--btn); color:var(--btn-ink); border-color:var(--btn); }
+  .toggle { border-width:2px; }
+  .grid4 { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
+  .grid4 img { width:100%; border-radius:6px; display:block; aspect-ratio:1; object-fit:cover; background:var(--bg-soft); }
+  @media (max-width:600px) { .grid4 { grid-template-columns:repeat(2,1fr); } }
+  .note { color:var(--ink-3); font-size:14px; text-align:center; margin-top:12px; }
+
+  .stat { display:flex; gap:28px; flex-wrap:wrap; justify-content:center; margin:26px 0 6px; }
+  .stat div { text-align:center; min-width:150px; }
+  .stat b { display:block; font-family:"Source Serif 4", Georgia, serif; font-size:34px; font-weight:600; line-height:1.1; }
+  .stat .bad { color:var(--warn); }
+  .stat .good { color:var(--accent); }
+  .stat span { color:var(--ink-3); font-size:14px; }
+
+  .scroll { overflow-x:auto; }
+  table { border-collapse:collapse; width:100%; font-size:15.5px; min-width:560px; }
+  th, td { padding:12px 14px; text-align:left; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--ink-3); font-weight:600; font-size:13px; letter-spacing:.05em; text-transform:uppercase; }
+  td.ok { color:var(--accent); font-weight:600; }
+  td.bad { color:var(--warn); font-weight:600; }
+
+  .bib { position:relative; }
+  .bib pre { background:var(--bg-soft); border:1px solid var(--line); border-radius:14px; padding:20px 22px; overflow-x:auto;
+             font-size:13.5px; line-height:1.55; margin:0; font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color:var(--ink); }
+  .copy { position:absolute; top:12px; right:12px; font:inherit; font-size:13px; padding:5px 12px; border-radius:999px;
+          border:1px solid var(--line); background:var(--bg); color:var(--ink-2); cursor:pointer; }
+  footer { margin-top:96px; padding-top:28px; border-top:1px solid var(--line); color:var(--ink-3); font-size:14px; text-align:center; }
+</style>
+</head>
+<body>
+
+<div class="bar"><div class="bar-in">
+  <a class="brand" href="#top">CLRG</a>
+  <nav class="nav">
+    <a href="#video">Video</a><a href="#abstract">Abstract</a><a href="#why">Why it collapses</a>
+    <a href="#method">Method</a><a href="#results">Results</a><a href="#citation">BibTeX</a>
+  </nav>
+  <button class="theme" id="theme" aria-label="Toggle dark mode" title="Toggle dark mode">
+    <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+  </button>
+</div></div>
+
+<main id="top">
+<header class="hero">
+  <div class="venue">AAAI 2027</div>
+  <h1>From Collapse to Composition<span>Canonical Generators for Weight-Space Merging</span></h1>
+  <div class="authors">Sawan Kumar<span class="sep">·</span>Souvik Chakraborty</div>
+  <div class="affil">Indian Institute of Technology Delhi</div>
+  <div class="buttons">
+    <span class="btn off" title="arXiv link coming soon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg>Paper (soon)</span>
+    <a class="btn" href="https://github.com/csccm-iitd/CLRG">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.42c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.4-5.26 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>Code</a>
+    <a class="btn" href="https://colab.research.google.com/github/csccm-iitd/CLRG/blob/main/notebooks/quickstart.ipynb">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.5L4.5 19a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L14 9.5V2M8.5 2h7M7 15h10"/></svg>Colab</a>
+    <a class="btn" href="#video">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>Video</a>
+    <a class="btn" href="#citation">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 11.5C4 7.9 6.2 5.3 9.6 4.5l.6 1.7C8.3 7 7.2 8.4 7.1 10H10v8H4v-6.5zm10 0c0-3.6 2.2-6.2 5.6-7l.6 1.7c-1.9.8-3 2.2-3.1 3.8H20v8h-6v-6.5z"/></svg>BibTeX</a>
+  </div>
+</header>
+
+<figure class="teaser">
+  <div class="fig"><picture>
+    <source media="(max-width:600px)" srcset="assets/fig1_hero_square.webp">
+    <img src="assets/fig1_hero.webp" alt="Averaging four standard cat generators gives the same grey cat for every noise; averaging four CLRG generators keeps different cats." width="2000" height="618">
+  </picture></div>
+  <figcaption class="narrow"><b>Same noise in every column.</b> Four generators are trained apart on the same data and their weights are averaged. Standard generators collapse to one blurry cat (2% of the spread survives). CLRG generators send each noise to the same cat, so their average keeps the diversity (96%).</figcaption>
+</figure>
+
+<div class="tldr">
+  <div><div class="n">01 · THE PROBLEM</div><h3>Averages of generators collapse</h3><p>Every model fits the data, yet the weight average of independently trained generators loses almost all diversity.</p></div>
+  <div><div class="n">02 · THE CAUSE</div><h3>Coupling, not quality</h3><p>Training fixes which images a model makes, never which noise makes which image. An exact law predicts how much survives.</p></div>
+  <div><div class="n">03 · THE FIX</div><h3>Canonical generators</h3><p>A shared reference, frozen public features and a linear head make weight averaging exactly equal to output averaging.</p></div>
+</div>
+
+<section id="video">
+  <div class="kicker">Video</div>
+  <h2>The paper in two minutes</h2>
+  <div class="video"><video controls preload="none" playsinline poster="assets/clrg_story_poster.webp" src="assets/clrg_story.mp4"></video></div>
+</section>
+
+<section id="abstract" class="narrow">
+  <div class="kicker">Abstract</div>
+  <h2>Overview</h2>
+  <p>Independently trained generative models are hard to combine in weight space: averaging their parameters can collapse sample diversity even when every model fits the data. We trace this failure to transport-map non-identifiability. A marginal objective fixes the output distribution but not which noise produces which sample, so independent runs learn equally valid but uncorrelated maps. We prove that two optimal generators can average to a point mass, and we give an exact identity: an average of \(k\) models keeps a fraction \((1+(k-1)\bar\rho)/k\) of the variance, where \(\bar\rho\) is their mean pairwise map correlation. Together with the parameterization gap \(\Delta\) between weight and function averages, this identity certifies a lower bound on the diversity kept by weight averages of nonlinear models.</p>
+  <p>We introduce Canonical Linear-Residual Generators (CLRG). Every party anchors to a shared Gaussian optimal-transport reference and frozen public random features and trains only a linear head, so weight averaging equals function averaging (\(\Delta=0\)); we show that affinity in the trained parameters is also necessary for this. On MNIST, CIFAR-10 and FFHQ latent generators, CLRG merges keep both precision and recall, whereas standard generators and post-hoc alignment baselines collapse. CLRG also supports one-round federated composition, with a data-free rule for choosing between averaging and mixing. The law and the bound also hold for weight averages of fine-tunes of a 133M-parameter image generator.</p>
+</section>
+
+<section id="why">
+  <div class="kicker">Why it collapses</div>
+  <h2>Two optimal generators can average to a point</h2>
+  <p class="lead narrow" style="margin-left:0">A generator is a transport map from noise to data. Many maps produce the same images: rotate or reflect the noise first and nothing about the output distribution changes. Two runs can therefore land on opposite maps, and their average cancels.</p>
+  <figure><div class="fig"><img src="assets/figA7_story.webp" alt="Noise coloured by angle is pushed onto a ring of cats by two generators that differ by a reflection; their average is the mean cat at the centre." width="1800" height="663" loading="lazy"></div>
+    <figcaption><b>Theorem 1, drawn.</b> (a) Noise. (b) \(G_1=T\) and \(G_2=T\circ(-\mathrm{id})\) produce the same distribution of cats, but send each noise to opposite sides. (c) Their average maps every noise to the mean cat \(\mu\); a partial blend \(\alpha G_1+(1-\alpha)G_2\) shrinks the ring to radius \(|2\alpha-1|\).</figcaption></figure>
+
+  <figure style="margin-top:32px"><div class="fig"><img src="assets/story_coupling2d.webp" alt="On a 2-D ring, two standard generators send each noise to different places and their weight average is a blob; two CLRG generators agree and their average stays on the ring." width="2000" height="726" loading="lazy"></div>
+    <figcaption><b>Measured on a 2-D ring.</b> Each sample is coloured by the noise that produced it. Two standard MLPs both fit the ring but disagree on where each noise goes, and their weight average keeps 4% of the variance. Two CLRG runs agree point for point, and their average stays on the ring (99%).</figcaption></figure>
+
+  <div class="eq">
+    $$\frac{\operatorname{Var}\big(\tfrac1k\textstyle\sum_i G_i\big)}{\operatorname{Var}(G_i)} \;=\; \frac{1+(k-1)\,\bar\rho}{k}, \qquad \text{kept std} \;\ge\; \sqrt{\tfrac{1+(k-1)\bar\rho}{k}} \;-\; \frac{\Delta}{\sigma}$$
+    <p>\(\bar\rho\): mean correlation between members' outputs on the same noise. \(\Delta\): distance between the weight average and the output average. Independent models have \(\bar\rho\approx0\) and keep \(1/k\) of the variance; coupled models keep it all.</p>
+  </div>
+  <figure><div class="fig"><img src="assets/story_law.webp" alt="Variance kept by the weight average against the mean pairwise correlation for every experiment, on the law's lines; right, the kept std against the certified floor." width="1800" height="771" loading="lazy"></div>
+    <figcaption><b>One law across scales.</b> Standard generators, public StyleGAN2s, 133M-parameter fine-tunes and CLRG all sit on \((1+(k-1)\bar\rho)/k\) (left), and every merge keeps at least the certified floor (right).</figcaption></figure>
+</section>
+
+<section id="method">
+  <div class="kicker">Method</div>
+  <h2>Canonical Linear-Residual Generators</h2>
+  <p class="lead">Pin every party to the same coordinates. Each generator is a shared Gaussian optimal-transport reference plus a learned correction on frozen public features:</p>
+  <div class="eq">
+    $$G_W(\varepsilon, c) \;=\; \underbrace{\mu_c + \Sigma_c^{1/2}\varepsilon}_{\text{shared reference}} \;+\; W_c\,\underbrace{\varphi(\varepsilon, c)}_{\text{frozen, public seed}}$$
+    <p>Only the linear head \(W_c\) is trained. The generator is affine in \(W\), so the average of heads is exactly the average of generators: \(G_{\bar W} = \tfrac1k\sum_i G_{W_i}\) and \(\Delta = 0\).</p>
+  </div>
+  <figure><div class="fig"><img src="assets/schematic.webp" alt="(a) Averaging two standard generators collapses their output to the mean. (b) CLRG: shared reference and frozen features, linear heads; their average stays in the family." loading="lazy"></div></figure>
+</section>
+
+<section id="results">
+  <div class="kicker">Results</div>
+  <h2>Merge 64 generators into one</h2>
+  <p class="lead">Average more and more independently trained cat generators. Standard generators lose their diversity at 4 and stay collapsed. CLRG keeps the same three cats at 64.</p>
+  <figure><div class="fig"><img src="assets/new_kmerge_tiles.webp" alt="Weight averages of 4, 16 and 64 standard cat generators are one orange cat; CLRG averages keep three different cats." width="2000" height="513" loading="lazy"></div></figure>
+
+  <h2 style="margin-top:72px">Unlearn a client by subtraction</h2>
+  <p class="lead">Because the merge is linear, removing a client is exact: subtracting its head gives the same model as retraining without it, to float precision.</p>
+  <figure><div class="fig"><img src="assets/new_unlearn_tiles.webp" alt="Removing the client that owns dark cats: for CLRG, subtracting its head from the average equals retraining without it, and the share of dark cats falls from 15% to 8%." width="2000" height="660" loading="lazy"></div>
+    <figcaption>Client 4 owns the dark cats. For CLRG, \((4\bar W - W_4)/3\) matches the average of clients 1–3 to \(10^{-7}\), and dark cats fall from 15% to 8%. The standard average had already lost them.</figcaption></figure>
+
+  <h2 style="margin-top:72px">Walking from one model to another</h2>
+  <p class="lead">Interpolate the weights of two generators, \(\theta(a)=(1-a)\theta_1+a\,\theta_2\).</p>
+  <div class="two">
+    <figure><div class="fig"><img src="assets/interp_cats.webp" alt="Weight interpolation: standard cats melt into one ghost at the midpoint; CLRG cats stay unchanged." loading="lazy"></div>
+      <figcaption>Top: standard generators. Bottom: CLRG.</figcaption></figure>
+    <figure><div class="fig"><img src="assets/interp_sg2.webp" alt="Two public StyleGAN2 face generators dissolve into texture when interpolated; CLRG in their latent space does not." loading="lazy"></div>
+      <figcaption>Top: two public StyleGAN2 FFHQ generators trained independently; faces dissolve in between. Bottom: CLRG in that latent space.</figcaption></figure>
+  </div>
+
+  <h2 style="margin-top:72px">Across domains</h2>
+  <div class="chips" role="tablist" id="tabs"></div>
+  <figure><div class="fig"><img id="domimg" src="assets/coupling_dog.webp" alt="Coupling figure for the selected domain." loading="lazy"></div></figure>
+</section>
+
+<section id="scale">
+  <div class="kicker">At scale</div>
+  <h2>Compose contributors on a 133M-parameter generator</h2>
+  <p class="lead">Four clients each hold one kind of cat and fine-tune a public one-step ImageNet generator once. Switch them on and off: the page shows the weight average of the selected clients, on the same noise.</p>
+  <div class="chips" id="toggles"></div>
+  <div class="fig"><div class="grid4" id="demo"></div></div>
+  <p class="note">Alone, each client mostly generates its own kind (66–74%). The one-round average of all four restores the mix (FID 33.8; centralised training 31.9).</p>
+
+  <figure style="margin-top:40px"><div class="fig"><img src="assets/drift_contributors.webp" alt="Pretrained Drifting-B, each contributor alone, and the sum of all three tangent updates, on cats, dogs and lions." width="2000" height="695" loading="lazy"></div>
+    <figcaption><b>Adding updates composes them.</b> Three contributors fine-tune in the tangent space on cats, dogs and wild animals. Summing their updates gives one model that, on each class, reproduces what that class's contributor learned.</figcaption></figure>
+
+  <figure style="margin-top:32px"><div class="fig"><img src="assets/fig_federation_kniid_dog.webp" alt="Four dog clients each biased to one coat colour; their average matches the all-data model." loading="lazy"></div>
+    <figcaption><b>Biased clients, one round.</b> Each client sees one coat colour; their weight average behaves like a model trained on all the data.</figcaption></figure>
+</section>
+
+<section id="when">
+  <div class="kicker">Takeaway</div>
+  <h2>When does weight averaging work?</h2>
+  <div class="scroll"><table>
+    <tr><th>Regime</th><th>Coupling comes from</th><th>Plain weight average</th></tr>
+    <tr><td>Fine-tunes of one pretrained parent</td><td>The shared parent (\(\bar\rho\approx0.9\)–\(1\))</td><td class="ok">Works; the floor certifies it</td></tr>
+    <tr><td>Models trained apart from scratch</td><td>Nothing (\(\bar\rho\approx0\)), even with a shared initialisation</td><td class="bad">Collapses</td></tr>
+    <tr><td>CLRG, from scratch</td><td>A shared public reference and frozen features</td><td class="ok">Exact: equals the output average</td></tr>
+  </table></div>
+</section>
+
+<section id="citation">
+  <div class="kicker">Citation</div>
+  <h2>BibTeX</h2>
+  <div class="bib"><button class="copy" id="copy">Copy</button><pre id="bibtex">@inproceedings{kumar2027collapse,
+  title     = {From Collapse to Composition: Canonical Generators for Weight-Space Merging},
+  author    = {Kumar, Sawan and Chakraborty, Souvik},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  year      = {2027}
+}</pre></div>
+</section>
+
+<footer>Every image panel uses the same noise across columns and shows the first samples, with no selection.</footer>
+</main>
+
+<script>
+  // theme toggle: explicit choice is remembered; otherwise follow the system setting
+  const root = document.documentElement;
+  document.getElementById("theme").onclick = () => {
+    const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    root.dataset.theme = dark ? "light" : "dark";
+    try { localStorage.setItem("clrg-theme", root.dataset.theme); } catch (e) {}
+  };
+
+  // composition demo: weight average of the selected clients (pre-rendered for every subset)
+  const names = ["dark", "tabby", "bicolour", "light"], cols = ["--c0", "--c1", "--c2", "--c3"];
+  let mask = 0;
+  const T = document.getElementById("toggles"), D = document.getElementById("demo");
+  names.forEach((n, c) => {
+    const b = document.createElement("button"); b.className = "chip toggle"; b.textContent = n; b.setAttribute("aria-pressed", "false");
+    const col = getComputedStyle(root).getPropertyValue(cols[c]).trim();
+    b.style.borderColor = col; b.style.color = col;
+    b.onclick = () => { mask ^= (1 << c); const on = !!(mask & (1 << c));
+      b.setAttribute("aria-pressed", on); b.style.background = on ? col : "transparent"; b.style.color = on ? "#fff" : col; render(); };
+    T.appendChild(b);
+  });
+  const imgs = [0, 1, 2, 3].map(i => { const im = document.createElement("img"); im.alt = "sample " + (i + 1); D.appendChild(im); return im; });
+  function render() { const m = String(mask).padStart(2, "0"); imgs.forEach((im, i) => im.src = `assets/demo/s${m}_${i}.webp`); }
+  render();
+
+  // domain tabs
+  const doms = [["Dogs", "dog"], ["Wild animals", "wild"], ["Paintings", "metfaces"], ["Cats", "cat"]];
+  const TB = document.getElementById("tabs"), DI = document.getElementById("domimg");
+  doms.forEach(([label, key], i) => {
+    const b = document.createElement("button"); b.className = "chip"; b.textContent = label; b.setAttribute("role", "tab");
+    b.setAttribute("aria-selected", i === 0);
+    b.onclick = () => { [...TB.children].forEach(x => x.setAttribute("aria-selected", "false"));
+      b.setAttribute("aria-selected", "true"); DI.src = `assets/coupling_${key}.webp`; };
+    TB.appendChild(b);
+  });
+
+  // copy BibTeX
+  document.getElementById("copy").onclick = async (e) => {
+    try { await navigator.clipboard.writeText(document.getElementById("bibtex").textContent); e.target.textContent = "Copied"; }
+    catch (err) { e.target.textContent = "Select and copy"; }
+    setTimeout(() => e.target.textContent = "Copy", 1600);
+  };
+</script>
+</body>
+</html>

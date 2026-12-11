@@ -6,11 +6,11 @@
 **Sawan Kumar · Souvik Chakraborty** · IIT Delhi · AAAI 2027
 
 <a href="#"><img src="assets/badges/paper.svg" alt="arXiv: coming soon"></a>&nbsp;
-<a href="project_page/index.html"><img src="assets/badges/project.svg" alt="Project page"></a>&nbsp;
+<a href="docs/index.html"><img src="assets/badges/project.svg" alt="Project page"></a>&nbsp;
 <a href="https://colab.research.google.com/github/csccm-iitd/CLRG/blob/main/notebooks/quickstart.ipynb"><img src="assets/badges/colab.svg" alt="Open in Colab"></a>&nbsp;
-<a href="project_page/assets/clrg_story.mp4"><img src="assets/badges/video.svg" alt="Video: 2 min"></a>
+<a href="docs/assets/clrg_story.mp4"><img src="assets/badges/video.svg" alt="Video: 2 min"></a>
 
-<img src="project_page/assets/schematic.webp" width="100%" alt="(a) Averaging the weights of two standard generators collapses their output to the mean. (b) CLRG generators share a Gaussian optimal-transport reference and frozen random features; only a linear head is trained, so the average of two heads stays in the model family.">
+<img src="docs/assets/schematic.webp" width="100%" alt="(a) Averaging the weights of two standard generators collapses their output to the mean. (b) CLRG generators share a Gaussian optimal-transport reference and frozen random features; only a linear head is trained, so the average of two heads stays in the model family.">
 
 </div>
 
@@ -24,8 +24,8 @@ features and a trainable linear head), so averaging its weights is exactly avera
 
 <table>
 <tr>
-<td width="50%"><img src="project_page/assets/interp_sg2.webp" width="100%" alt="Weight interpolation between two public StyleGAN2 face generators dissolves the faces; CLRG faces stay intact."></td>
-<td width="50%"><img src="project_page/assets/interp_cats.webp" width="100%" alt="Weight interpolation between two standard cat generators melts into one ghost cat; CLRG cats stay unchanged."></td>
+<td width="50%"><img src="docs/assets/interp_sg2.webp" width="100%" alt="Weight interpolation between two public StyleGAN2 face generators dissolves the faces; CLRG faces stay intact."></td>
+<td width="50%"><img src="docs/assets/interp_cats.webp" width="100%" alt="Weight interpolation between two standard cat generators melts into one ghost cat; CLRG cats stay unchanged."></td>
 </tr>
 <tr>
 <td align="center"><sub>Walking the weights between two independently trained public StyleGAN2s (top) and two CLRG generators (bottom).</sub></td>
@@ -46,8 +46,8 @@ features and a trainable linear head), so averaging its weights is exactly avera
 
 <table>
 <tr>
-<td width="50%"><img src="project_page/assets/toggle.webp" width="100%" alt="Four contributors to a 133M-parameter one-step generator switched on and off; the merged model changes accordingly, on identical noise."></td>
-<td width="50%"><img src="project_page/assets/coupling_dog.webp" width="100%" alt="Standard dog generators collapse when averaged; CLRG dog generators stay diverse."></td>
+<td width="50%"><img src="docs/assets/toggle.webp" width="100%" alt="Four contributors to a 133M-parameter one-step generator switched on and off; the merged model changes accordingly, on identical noise."></td>
+<td width="50%"><img src="docs/assets/coupling_dog.webp" width="100%" alt="Standard dog generators collapse when averaged; CLRG dog generators stay diverse."></td>
 </tr>
 <tr>
 <td align="center"><sub>Switching four contributors on and off in a 133M-parameter one-step generator: the server just averages their weights.</sub></td>
@@ -55,7 +55,7 @@ features and a trainable linear head), so averaging its weights is exactly avera
 </tr>
 </table>
 
-<p align="center"><img src="project_page/assets/fig_federation_kniid_dog.webp" width="92%" alt="Four dog clients, each trained on one coat colour, paint the same noise in their own colouring; their one-round average looks like a model trained on all the data."><br>
+<p align="center"><img src="docs/assets/fig_federation_kniid_dog.webp" width="92%" alt="Four dog clients, each trained on one coat colour, paint the same noise in their own colouring; their one-round average looks like a model trained on all the data."><br>
 <sub>Four clients each see one coat colour; one round of weight averaging gives the population (FID 103.7; trained on all data 101.5).</sub></p>
 
 ## Quickstart
@@ -116,7 +116,7 @@ plots/                   paper and project-page figures
 results/                 every reported number (JSON) and expected values
 tools/                   record.py, verify.py, ingestion of training-time metrics
 scripts/                 reproduction entry points, data download, job lists
-project_page/            project website
+docs/                    project website (GitHub Pages)
 video/                   explainer video (Manim scenes, narration)
 ```
 
